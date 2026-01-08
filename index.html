@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder Pro - Create Professional Resumes</title>
+    <meta name="description" content="Create professional, ATS-friendly resumes in minutes with our easy-to-use resume builder">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <i class="fas fa-file-alt"></i>
+                    Resume Builder Pro
+                </div>
+                <div class="nav-actions">
+                    <button class="btn btn-outline" id="preview-btn">
+                        <i class="fas fa-eye"></i> Preview
+                    </button>
+                    <button class="btn btn-primary" id="download-btn">
+                        <i class="fas fa-download"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Progress Indicator -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="progress-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Personal Info</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Education</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-label">Experience</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-label">Skills</div>
+                    </div>
+                    <div class="step" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-label">Projects</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Container -->
+            <div class="form-container">
+                <form id="resume-form">
+                    <!-- Step 1: Personal Information -->
+                    <div class="form-step active" id="step-1">
+                        <div class="step-header">
+                            <h2><i class="fas fa-user"></i> Personal Information</h2>
+                            <p>Let's start with your basic information</p>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="fullName">Full Name *</label>
+                                <input type="text" id="fullName" name="fullName" required placeholder="John Doe">
+                                <span class="input-hint">Use your professional name</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required placeholder="john.doe@example.com">
+                                <span class="input-hint">Professional email address</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="phone">Phone</label>
+                                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 123-4567">
+                                <span class="input-hint">Include country code</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="location">Location</label>
+                                <input type="text" id="location" name="location" placeholder="New York, NY">
+                                <span class="input-hint">City, State or Country</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="jobTitle">Professional Title *</label>
+                                <input type="text" id="jobTitle" name="jobTitle" required placeholder="Senior Software Engineer">
+                                <span class="input-hint">Your current or target role</span>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="linkedin">LinkedIn</label>
+                                <input type="url" id="linkedin" name="linkedin" placeholder="https://linkedin.com/in/johndoe">
+                                <span class="input-hint">Optional but recommended</span>
+                            </div>
+                            
+                            <div class="form-group full-width">
+                                <label for="summary">Professional Summary</label>
+                                <textarea id="summary" name="summary" rows="4" placeholder="Results-driven professional with 5+ years of experience..."></textarea>
+                                <span class="input-hint">2-3 sentences highlighting your expertise</span>
+                            </div>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-primary next-btn" data-next="2">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Education -->
+                    <div class="form-step" id="step-2">
+                        <div class="step-header">
+                            <h2><i class="fas fa-graduation-cap"></i> Education</h2>
+                            <p>Add your educational background</p>
+                        </div>
+                        
+                        <div id="education-container">
+                            <!-- Education items will be added dynamically -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline add-education-btn">
+                            <i class="fas fa-plus"></i> Add Education
+                        </button>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-outline prev-btn" data-prev="1">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary next-btn" data-next="3">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Experience -->
+                    <div class="form-step" id="step-3">
+                        <div class="step-header">
+                            <h2><i class="fas fa-briefcase"></i> Work Experience</h2>
+                            <p>Add your professional experience</p>
+                        </div>
+                        
+                        <div id="experience-container">
+                            <!-- Experience items will be added dynamically -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline add-experience-btn">
+                            <i class="fas fa-plus"></i> Add Experience
+                        </button>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-outline prev-btn" data-prev="2">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary next-btn" data-next="4">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Skills -->
+                    <div class="form-step" id="step-4">
+                        <div class="step-header">
+                            <h2><i class="fas fa-tools"></i> Skills</h2>
+                            <p>Highlight your technical and soft skills</p>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="technical-skills">Technical Skills</label>
+                            <input type="text" id="technical-skills" name="technicalSkills" placeholder="JavaScript, React, Node.js, Python">
+                            <span class="input-hint">Separate with commas</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="soft-skills">Soft Skills</label>
+                            <input type="text" id="soft-skills" name="softSkills" placeholder="Leadership, Communication, Problem Solving">
+                            <span class="input-hint">Separate with commas</span>
+                        </div>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-outline prev-btn" data-prev="3">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-primary next-btn" data-next="5">
+                                Continue <i class="fas fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 5: Projects -->
+                    <div class="form-step" id="step-5">
+                        <div class="step-header">
+                            <h2><i class="fas fa-project-diagram"></i> Projects</h2>
+                            <p>Showcase your best projects</p>
+                        </div>
+                        
+                        <div id="projects-container">
+                            <!-- Project items will be added dynamically -->
+                        </div>
+                        
+                        <button type="button" class="btn btn-outline add-project-btn">
+                            <i class="fas fa-plus"></i> Add Project
+                        </button>
+                        
+                        <div class="step-actions">
+                            <button type="button" class="btn btn-outline prev-btn" data-prev="4">
+                                <i class="fas fa-arrow-left"></i> Previous
+                            </button>
+                            <button type="button" class="btn btn-success" type="submit">
+                                <i class="fas fa-check"></i> Complete Resume
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="preview-container" id="preview-container">
+                <div class="preview-header">
+                    <h3>Live Preview</h3>
+                    <div class="template-selector">
+                        <label for="template-select">Template:</label>
+                        <select id="template-select">
+                            <option value="modern">Modern</option>
+                            <option value="professional">Professional</option>
+                            <option value="minimal">Minimal</option>
+                            <option value="creative">Creative</option>
+                            <option value="executive">Executive Elite</option>
+                            <option value="tech">Tech Innovator</option>
+                            <option value="sales">Sales Champion</option>
+                            <option value="academic">Academic Scholar</option>
+                            <option value="startup">Startup Founder</option>
+                            <option value="consultant">Consultant Pro</option>
+                            <option value="designer">Designer Portfolio</option>
+                            <option value="manager">Manager Leader</option>
+                            <option value="developer">Developer Code</option>
+                            <option value="marketing">Marketing Genius</option>
+                            <option value="healthcare">Healthcare Professional</option>
+                            <option value="elegant">Elegant Luxe</option>
+                            <option value="vintage">Vintage Classic</option>
+                            <option value="royal">Royal Elite</option>
+                            <option value="minimalist-elegant">Minimalist Chic</option>
+                            <option value="art-deco">Art Deco Glamour</option>
+                            <option value="sophisticated">Sophisticated Noir</option>
+                            <option value="luxury">Luxury Gold</option>
+                            <option value="prestige">Prestige Blue</option>
+                            <option value="serene-blue">Serene Blue</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="preview-content" id="preview-content">
+                    <!-- Resume preview will be generated here -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Special HR Impression Features -->
+    <div class="hr-impression-banner">
+        <div class="banner-content">
+            <div class="impression-stats">
+                <div class="stat-item">
+                    <span class="stat-number" data-target="95">0</span>
+                    <span class="stat-label">ATS Pass Rate</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="87">0</span>
+                    <span class="stat-label">HR Approval</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" data-target="92">0</span>
+                    <span class="stat-label">Interview Rate</span>
+                </div>
+            </div>
+            <div class="trust-badges">
+                <div class="badge">
+                    <i class="fas fa-award"></i>
+                    <span>HR Approved</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-check-circle"></i>
+                    <span>ATS Optimized</span>
+                </div>
+                <div class="badge">
+                    <i class="fas fa-trophy"></i>
+                    <span>Award Winning</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Features -->
+    <div class="floating-features">
+        <div class="feature-pill" data-feature="ai-scan">
+            <i class="fas fa-robot"></i>
+            <span>AI Scan</span>
+        </div>
+        <div class="feature-pill" data-feature="hr-tips">
+            <i class="fas fa-lightbulb"></i>
+            <span>HR Tips</span>
+        </div>
+        <div class="feature-pill" data-feature="score">
+            <i class="fas fa-chart-line"></i>
+            <span>Score: <span id="resume-score">0</span></span>
+        </div>
+        <div class="feature-pill" data-feature="keywords">
+            <i class="fas fa-key"></i>
+            <span>Keywords</span>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="ai-assistant" id="ai-assistant">
+        <div class="ai-avatar">
+            <i class="fas fa-robot"></i>
+        </div>
+        <div class="ai-bubble" id="ai-bubble">
+            <p>Hi! I'm your AI resume coach. I'll help you create a resume that impresses HR professionals!</p>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal" id="success-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <i class="fas fa-check-circle success-icon"></i>
+                <h2>Resume Completed!</h2>
+            </div>
+            <div class="modal-body">
+                <p>Your professional resume has been created successfully.</p>
+                <p>You can now download it as PDF or make any final adjustments.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="edit-btn">
+                    <i class="fas fa-edit"></i> Edit Resume
+                </button>
+                <button class="btn btn-primary" id="final-download-btn">
+                    <i class="fas fa-download"></i> Download PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
